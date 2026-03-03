@@ -1,0 +1,17 @@
+<button onclick="doThing();">Click it! Click the button!</button>
+<script>
+	const url = "https://www.youtube.com/watch?v=8uzKtj1x4kE";
+	const zero = BigInt('0'.charCodeAt(0));
+	function doThing() {
+		const numstr = prompt("How many cones are in the picture?\nIf you are having trouble viewing the image, click on it to hear an audio version.");
+		let num = 0n;
+		for (let i=0; i<numstr.length; ++i) {
+			num *= 10n;
+			num += BigInt(numstr.charCodeAt(i)) - zero;
+		}
+		console.log(`NUMBER DETECTED ${num}`);
+		for (let i=0n; i<num; ++i) {
+			open(url, Math.random().toString(36).slice(2), "width=" + Math.floor(Math.random() * 800) + ",height=" + Math.floor(Math.random() * 500));
+		}
+	}
+</script>
